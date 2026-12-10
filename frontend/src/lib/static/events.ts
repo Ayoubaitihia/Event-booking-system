@@ -294,3 +294,29 @@ export const ADMIN_EVENTS: AdminEventRow[] = [
     revenue: null,
   },
 ]
+
+export type TicketStatus = "upcoming" | "attended" | "cancelled"
+
+export interface TicketRow {
+  id:         number
+  event:      EventProps
+  tickets:    number
+  total_paid: number
+  booked_at:  string
+  status:     TicketStatus
+}
+
+// Mock "my tickets": each attendee booking paired with an event
+export const STATIC_TICKETS: TicketRow[] = STATIC_ATTENDEES.map((attendee, i) => {
+  const event = STATIC_EVENTS[i % STATIC_EVENTS.length]
+  return {
+    id:         attendee.id,
+    event,
+    tickets:    attendee.tickets,
+    total_paid: attendee.total_paid,
+    booked_at:  attendee.booked_at,
+    status:     attendee.status === "cancelled" ? "cancelled"
+              : event.status === "completed"   ? "attended"
+              : "upcoming",
+  }
+})

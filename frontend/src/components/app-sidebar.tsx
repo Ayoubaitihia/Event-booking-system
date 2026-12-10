@@ -60,7 +60,7 @@ const data = {
     },
     {
       name: "Discover",
-      url: "#",
+      url: "/events",
       icon: (
         <FiSearch />
       ),
@@ -81,7 +81,7 @@ const data = {
     },
     {
       name: "Profile",
-      url: "#",
+      url: "/profile",
       icon: (
         <CgProfile />
       ),

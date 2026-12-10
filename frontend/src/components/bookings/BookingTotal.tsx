@@ -19,7 +19,7 @@ export default function BookingTotal() {
                 <span>${!event.isFree ? total : 0}</span>
             </span>
             <AlertDialog>
-                <AlertDialogTrigger className="w-full">
+                <AlertDialogTrigger asChild>
                     <Button variant="outline" className="mt-2 p-4 py-6 w-full text-black cursor-pointer">
                         Book now
                     </Button>

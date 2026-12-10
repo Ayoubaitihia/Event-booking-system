@@ -10,8 +10,9 @@ import EventSchedule from "@/components/events/EventSchedule"
 import OrganizerCard from "@/components/events/OrganizerCard"
 import BookingPanel from "@/components/bookings/BookingPanel"
 import RelatedEvents from '@/components/bookings/RelatedEvents'
-import { useState } from "react"
-import { EventContext } from "../../../context/EventContext";
+import { use, useState } from "react"
+import { EventContext } from "@/context/EventContext";
+import { STATIC_EVENTS } from "@/lib/static/events";
 
 export interface AgendaItem {
   time:     string;
@@ -57,25 +58,32 @@ export interface EventPropsType{
 }
 
 
-export default function EventsPage() {
+export default function EventPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>
+}) {
+
+  const { slug } = use(params)
+  const data = STATIC_EVENTS.find((e) => e.slug === slug) ?? STATIC_EVENTS[0]
 
   const [event, setEvent] = useState<EventProps>({
-    
-    id: 1,
-    title: 'Next.js & Laravel Full-Stack Conference 2026',
-    slug: 'nextjs-laravel-conference-2026',
-    description: 'Two days of deep-dive talks on modern full-stack development. Speakers from Vercel, Laravel core team, and companies shipping production apps at scale.',
 
-    price: 49,
-    isFree: false,
-    startsAt: "2026-06-14T09:00:00Z",
-    endsAt: "2026-06-14T18:00:00Z",
-    booked: 30,
-    capacity: 200,
-    venue: "Sofitel Agadir Royal Bay",
-    address: "Agadir, Morocco",
-    shareUrl: "https://evently.com/events",
-    shareTitle: "Event title",
+    id: data.id,
+    title: data.title,
+    slug: data.slug,
+    description: data.description,
+
+    price: data.price,
+    isFree: data.is_free,
+    startsAt: data.starts_at,
+    endsAt: data.ends_at,
+    booked: data.booked,
+    capacity: data.capacity,
+    venue: data.venue_name ?? "Online",
+    address: data.address ?? "",
+    shareUrl: `https://evently.com/events/${data.slug}`,
+    shareTitle: data.title,
     qty: 1,
 
     organizer: {
